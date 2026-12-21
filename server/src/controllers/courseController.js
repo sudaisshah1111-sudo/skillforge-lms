@@ -2,6 +2,7 @@ const Course = require('../models/Course');
 const Module = require('../models/Module');
 const Lesson = require('../models/Lesson');
 const Enrollment = require('../models/Enrollment');
+const LessonProgress = require('../models/LessonProgress');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { getOwnedCourse } = require('../utils/ownership');
@@ -46,7 +47,7 @@ exports.getMyCourse = asyncHandler(async (req, res) => {
 
 exports.updateCourse = asyncHandler(async (req, res) => {
   const course = await getOwnedCourse(req.params.id, req.user);
-  // Only these fields can be edited (status and instructor are protected)
+  
   const allowed = ['title', 'description', 'category', 'level', 'thumbnail', 'sequentialUnlock'];
   allowed.forEach((f) => {
     if (req.body[f] !== undefined) course[f] = req.body[f];
@@ -93,6 +94,7 @@ exports.deleteCourse = asyncHandler(async (req, res) => {
   await Lesson.deleteMany({ course: course._id });
   await Module.deleteMany({ course: course._id });
     await Enrollment.deleteMany({ course: course._id });
+      await LessonProgress.deleteMany({ course: course._id });
   await course.deleteOne();
   res.json({ success: true, message: 'Course deleted.' });
 });
