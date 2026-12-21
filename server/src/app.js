@@ -23,6 +23,8 @@ app.get('/api/health', (req, res) => res.json({ success: true, message: 'LMS API
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/instructor', require('./routes/instructorRoutes'));
+app.use('/api/courses', require('./routes/catalogRoutes'));
+app.use('/api/student', require('./routes/studentRoutes'));
 
 app.use(notFound);
 app.use(errorHandler);
