@@ -7,6 +7,7 @@ const Quiz = require('../models/Quiz');
 const Attempt = require('../models/Attempt');
 const Assignment = require('../models/Assignment');
 const Submission = require('../models/Submission');
+const Certificate = require('../models/Certificate');
 const { removeStored } = require('../utils/fileStorage');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
@@ -96,6 +97,11 @@ exports.archiveCourse = asyncHandler(async (req, res) => {
 
 exports.deleteCourse = asyncHandler(async (req, res) => {
   const course = await getOwnedCourse(req.params.id, req.user);
+    
+  const issued = await Certificate.countDocuments({ course: course._id });
+  if (issued > 0) {
+    throw new AppError('This course has issued certificates and cannot be deleted. Archive it instead.', 409);
+  }
   await Lesson.deleteMany({ course: course._id });
   await Module.deleteMany({ course: course._id });
     await Enrollment.deleteMany({ course: course._id });

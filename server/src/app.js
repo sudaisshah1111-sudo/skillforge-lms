@@ -18,6 +18,9 @@ app.use(
   rateLimit({ windowMs: 15 * 60 * 1000, max: 100, standardHeaders: true, legacyHeaders: false })
 );
 
+
+const verifyLimiter = rateLimit({ windowMs: 60 * 1000, max: 60, standardHeaders: true, legacyHeaders: false });
+
 app.get('/api/health', (req, res) => res.json({ success: true, message: 'LMS API is running' }));
 
 app.use('/api/auth', require('./routes/authRoutes'));
@@ -25,6 +28,7 @@ app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/instructor', require('./routes/instructorRoutes'));
 app.use('/api/courses', require('./routes/catalogRoutes'));
 app.use('/api/student', require('./routes/studentRoutes'));
+app.use('/api/verify', verifyLimiter, require('./routes/verifyRoutes'));
 
 app.use(notFound);
 app.use(errorHandler);
