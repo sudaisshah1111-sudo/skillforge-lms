@@ -3,6 +3,8 @@ const Module = require('../models/Module');
 const Lesson = require('../models/Lesson');
 const Enrollment = require('../models/Enrollment');
 const LessonProgress = require('../models/LessonProgress');
+const Quiz = require('../models/Quiz');
+const Attempt = require('../models/Attempt');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { getOwnedCourse } = require('../utils/ownership');
@@ -95,6 +97,8 @@ exports.deleteCourse = asyncHandler(async (req, res) => {
   await Module.deleteMany({ course: course._id });
     await Enrollment.deleteMany({ course: course._id });
       await LessonProgress.deleteMany({ course: course._id });
+        await Attempt.deleteMany({ course: course._id });
+  await Quiz.deleteMany({ course: course._id });
   await course.deleteOne();
   res.json({ success: true, message: 'Course deleted.' });
 });
