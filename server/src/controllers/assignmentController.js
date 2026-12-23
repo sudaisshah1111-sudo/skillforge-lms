@@ -4,6 +4,9 @@ const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { getOwnedCourse } = require('../utils/ownership');
 const { removeStored, sendStored, publicSubmission } = require('../utils/fileStorage');
+const Course = require('../models/Course');
+const { notifyAssignmentGraded } = require('../utils/notificationService');
+const { autoIssueCertificate } = require('../utils/certificateService');
 
 
 const getOwnedAssignment = async (id, user) => {
@@ -109,7 +112,19 @@ exports.gradeSubmission = asyncHandler(async (req, res) => {
   submission.status = 'graded';
   submission.gradedAt = new Date();
   submission.gradedBy = req.user._id;
-  await submission.save();
+    await submission.save();
+
+  // Tell the student (bell + email), then check if this grade completed the certificate requirements
+  const courseDoc = await Course.findById(submission.course).select('title');
+  await notifyAssignmentGraded({
+    studentId: submission.student,
+    courseId: submission.course,
+    courseTitle: courseDoc ? courseDoc.title : 'your course',
+    assignmentTitle: assignment.title,
+    marks,
+    passingMarks: assignment.passingMarks,
+  });
+  await autoIssueCertificate(submission.student, submission.course);
 
   res.json({
     success: true,

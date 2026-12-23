@@ -20,6 +20,8 @@ exports.protect = asyncHandler(async (req, res, next) => {
 
   const user = await User.findById(decoded.id);
   if (!user) throw new AppError('User no longer exists.', 401);
+ 
+  if (user.isActive === false) throw new AppError('Your account has been suspended.', 403);
 
   req.user = user;
   next();

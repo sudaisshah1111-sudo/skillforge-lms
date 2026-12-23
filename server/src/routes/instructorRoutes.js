@@ -4,6 +4,7 @@ const course = require('../controllers/courseController');
 const content = require('../controllers/contentController');
 const quiz = require('../controllers/quizController');
 const assignment = require('../controllers/assignmentController');
+const dashboard = require('../controllers/dashboardController');
 
 
 router.use(protect, authorize('instructor'));
@@ -42,5 +43,9 @@ router.route('/assignments/:id').put(assignment.updateAssignment).delete(assignm
 router.get('/assignments/:id/submissions', assignment.listSubmissions);
 router.patch('/submissions/:id/grade', assignment.gradeSubmission);
 router.get('/submissions/:id/file', assignment.downloadSubmission);
+
+
+router.get('/dashboard', dashboard.instructorDashboard);
+router.get('/courses/:courseId/students', dashboard.courseStudents);
 
 module.exports = router;

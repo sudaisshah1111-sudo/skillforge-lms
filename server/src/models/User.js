@@ -15,9 +15,12 @@ const userSchema = new mongoose.Schema(
    
     password: { type: String, required: true, minlength: 6, select: false },
     role: { type: String, enum: ['student', 'instructor', 'admin'], default: 'student' },
-   
+  
     isApproved: { type: Boolean, default: true },
+   
+    isActive: { type: Boolean, default: true },
     avatar: { type: String, default: '' },
+   
     resetPasswordToken: { type: String, select: false },
     resetPasswordExpires: { type: Date, select: false },
   },

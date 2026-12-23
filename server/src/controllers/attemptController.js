@@ -4,6 +4,7 @@ const Enrollment = require('../models/Enrollment');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { shuffle, gradeQuiz } = require('../utils/quizLogic');
+const { autoIssueCertificate } = require('../utils/certificateService');
 
 // Extra time allowed for network delay when the student presses Submit
 const GRACE_MS = 2000;
@@ -245,6 +246,8 @@ exports.submitAttempt = asyncHandler(async (req, res) => {
       .filter((id) => q.options.some((o) => o._id.toString() === id));
   });
 
-  await gradeAndSave(attempt, quiz, answerMap, 'submitted');
+   await gradeAndSave(attempt, quiz, answerMap, 'submitted');
+  // A passed quiz may be the last requirement for the certificate
+  if (attempt.passed) await autoIssueCertificate(req.user._id, quiz.course);
   res.json(buildResult(quiz, attempt));
 });

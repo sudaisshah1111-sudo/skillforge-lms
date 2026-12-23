@@ -29,6 +29,7 @@ app.use('/api/instructor', require('./routes/instructorRoutes'));
 app.use('/api/courses', require('./routes/catalogRoutes'));
 app.use('/api/student', require('./routes/studentRoutes'));
 app.use('/api/verify', verifyLimiter, require('./routes/verifyRoutes'));
+app.use('/api/notifications', require('./routes/notificationRoutes'));
 
 app.use(notFound);
 app.use(errorHandler);

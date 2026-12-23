@@ -1,4 +1,5 @@
 const Course = require('../models/Course');
+const User = require('../models/User');
 const Enrollment = require('../models/Enrollment');
 const Quiz = require('../models/Quiz');
 const Attempt = require('../models/Attempt');
@@ -8,13 +9,14 @@ const Certificate = require('../models/Certificate');
 const AppError = require('./AppError');
 const { loadCourseState } = require('./progressService');
 const { checkEligibility, generateCertificateId } = require('./certificateLogic');
+const { notifyCertificateIssued } = require('./notificationService');
 
 
 exports.getEligibility = async (studentId, courseId) => {
-
+  // 1. Lessons
   const state = await loadCourseState(studentId, courseId);
 
- 
+  
   const quizzes = await Quiz.find({ course: courseId }).select('_id').lean();
   const passedAttempts = await Attempt.find({
     student: studentId,
@@ -27,7 +29,6 @@ exports.getEligibility = async (studentId, courseId) => {
   const passedQuizIds = new Set(passedAttempts.map((a) => a.quiz.toString()));
   const quizInputs = quizzes.map((q) => ({ passed: passedQuizIds.has(q._id.toString()) }));
 
- 
   const assignments = await Assignment.find({ course: courseId }).select('passingMarks').lean();
   const graded = await Submission.find({ student: studentId, course: courseId, status: 'graded' })
     .select('assignment marks')
@@ -74,13 +75,29 @@ exports.issueCertificate = async (user, courseId) => {
         instructorName: course.instructor ? course.instructor.name : 'Instructor',
         completedAt: new Date(),
       });
+      
+      await notifyCertificateIssued({ student: user, certificate });
       return { certificate, created: true };
     } catch (err) {
       if (err.code !== 11000) throw err;
-     
+      
       const again = await Certificate.findOne({ student: user._id, course: courseId });
       if (again) return { certificate: again, created: false };
     }
   }
   throw new AppError('Could not generate a certificate ID. Please try again.', 500);
+};
+
+
+exports.autoIssueCertificate = async (studentId, courseId) => {
+  try {
+    if (await Certificate.exists({ student: studentId, course: courseId })) return null;
+    const user = await User.findById(studentId);
+    if (!user) return null;
+    const { certificate, created } = await exports.issueCertificate(user, courseId);
+    return created ? certificate : null;
+  } catch (err) {
+    if (err.statusCode !== 403) console.error('Automatic certificate failed:', err.message);
+    return null;
+  }
 };

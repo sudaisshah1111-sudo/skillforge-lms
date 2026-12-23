@@ -175,7 +175,7 @@ const answersFor = (fullQuiz, correct) =>
     check('Another student cannot claim this certificate (403)', r.status === 403);
 
     r = await api('POST', `/student/courses/${courseId}/certificate`, null, studentToken);
-    check('The certificate is issued (201)', r.status === 201, JSON.stringify(r.data));
+       check('The certificate is issued automatically (200 or 201)', r.status === 201 || r.status === 200, JSON.stringify(r.data));
     const cert = r.data.certificate || {};
     const certId = cert.certificateId;
     check('The ID is random and well formed', /^SF(-[A-HJ-NP-Z2-9]{4}){4}$/.test(certId || ''));
