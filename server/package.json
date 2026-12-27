@@ -7,7 +7,11 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "test": "jest --runInBand",
-    "seed:admin": "node src/scripts/createAdmin.js"
+    "test:report": "node src/scripts/testReport.js",
+    "seed:admin": "node src/scripts/createAdmin.js",
+    "seed": "node src/scripts/seed.js",
+    "seed:reset": "node src/scripts/seed.js --reset",
+    "docs:api": "node src/scripts/generateApiDocs.js"
   },
   "keywords": [],
   "author": "",
@@ -25,8 +29,9 @@
     "morgan": "^1.12.1",
     "multer": "^2.5.0",
     "nodemailer": "^11.1.0",
-    "pdfkit": "^0.21.0",
-    "qrcode": "^1.5.4"
+    "pdfkit": "0.16.0",
+    "qrcode": "^1.5.4",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
     "eslint": "^10.17.0",

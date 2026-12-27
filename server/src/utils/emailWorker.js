@@ -23,7 +23,7 @@ const claimNext = () => {
       $set: { status: 'processing', lockedUntil: new Date(now.getTime() + LOCK_MS) },
       $inc: { attempts: 1 },
     },
-    { sort: { nextAttemptAt: 1 }, new: true }
+   { nextAttemptAt: 1 }, returnDocument: 'after' }
   );
 };
 

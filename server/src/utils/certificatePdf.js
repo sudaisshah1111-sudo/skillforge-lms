@@ -1,4 +1,3 @@
-const PDFDocument = require('pdfkit');
 const QRCode = require('qrcode');
 
 const NAVY = '#1e3a5f';
@@ -28,6 +27,8 @@ const formatDate = (date) =>
 
 
 exports.buildCertificatePdf = async (cert) => {
+    // Loaded only when a PDF is really created, so the rest of the app never depends on it
+  const PDFDocument = require('pdfkit');
   const url = verifyUrl(cert.certificateId);
   const qr = await QRCode.toBuffer(url, { width: 300, margin: 1, errorCorrectionLevel: 'M' });
 
