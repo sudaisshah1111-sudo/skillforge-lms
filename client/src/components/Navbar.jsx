@@ -3,10 +3,12 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Award, ChevronDown, LayoutDashboard, LogOut, Menu, Moon, Sun, User, X } from 'lucide-react';
 import Logo from './Logo.jsx';
 import Avatar from './Avatar.jsx';
+import NotificationBell from './NotificationBell.jsx';
 import { homePathFor, useAuth } from '../context/AuthContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
 
 const DASHBOARD_LABEL = { student: 'My learning', instructor: 'Instructor dashboard', admin: 'Admin panel' };
+const SHORT_LABEL = { student: 'My learning', instructor: 'Dashboard', admin: 'Admin' };
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -17,13 +19,13 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuRef = useRef(null);
 
- 
+  // Close the menus when the page changes
   useEffect(() => {
     setMenuOpen(false);
     setMobileOpen(false);
   }, [pathname]);
 
-  
+  // Close the user menu when clicking anywhere outside of it
   useEffect(() => {
     const onClick = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false);
@@ -46,6 +48,11 @@ export default function Navbar() {
       <NavLink to="/courses" className={navClass}>
         Courses
       </NavLink>
+      {user && (
+        <NavLink to={homePathFor(user.role)} className={navClass}>
+          {SHORT_LABEL[user.role]}
+        </NavLink>
+      )}
       <NavLink to="/verify" className={navClass}>
         Verify certificate
       </NavLink>
@@ -62,6 +69,8 @@ export default function Navbar() {
           <button className="icon-btn" onClick={toggleTheme} aria-label="Switch between dark and light mode">
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
+
+          {user && <NotificationBell />}
 
           {user ? (
             <div className="user-menu" ref={menuRef}>

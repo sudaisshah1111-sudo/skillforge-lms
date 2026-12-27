@@ -10,6 +10,14 @@ import Register from './pages/Register.jsx';
 import ForgotPassword from './pages/ForgotPassword.jsx';
 import ResetPassword from './pages/ResetPassword.jsx';
 import Profile from './pages/Profile.jsx';
+import MyCourses from './pages/MyCourses.jsx';
+import LearnLayout, { LearnHome } from './pages/LearnLayout.jsx';
+import LessonView from './pages/LessonView.jsx';
+import QuizList from './pages/QuizList.jsx';
+import QuizAttempt from './pages/QuizAttempt.jsx';
+import Assignments from './pages/Assignments.jsx';
+import CourseCertificate from './pages/CourseCertificate.jsx';
+import MyCertificates from './pages/MyCertificates.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
 import NotFound from './pages/NotFound.jsx';
 
@@ -34,31 +42,17 @@ export default function App() {
         {/* Any logged-in user */}
         <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
 
-        {/* Student pages (built in Phase 11) */}
-        <Route
-          path="my-courses"
-          element={
-            <ProtectedRoute roles={['student']}>
-              <ComingSoon title="My learning" phase="Phase 11" text="Your enrolled courses with progress bars will appear here." />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="learn/:courseId"
-          element={
-            <ProtectedRoute roles={['student']}>
-              <ComingSoon title="Lesson player" phase="Phase 11" text="Lessons, quizzes and assignments open here." />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="certificates"
-          element={
-            <ProtectedRoute roles={['student']}>
-              <ComingSoon title="My certificates" phase="Phase 11" text="Download your PDF certificates here." />
-            </ProtectedRoute>
-          }
-        />
+        {/* Student pages */}
+        <Route path="my-courses" element={<ProtectedRoute roles={['student']}><MyCourses /></ProtectedRoute>} />
+        <Route path="certificates" element={<ProtectedRoute roles={['student']}><MyCertificates /></ProtectedRoute>} />
+        <Route path="learn/:courseId" element={<ProtectedRoute roles={['student']}><LearnLayout /></ProtectedRoute>}>
+          <Route index element={<LearnHome />} />
+          <Route path="lessons/:lessonId" element={<LessonView />} />
+          <Route path="quizzes" element={<QuizList />} />
+          <Route path="assignments" element={<Assignments />} />
+          <Route path="certificate" element={<CourseCertificate />} />
+        </Route>
+        <Route path="learn/:courseId/attempts/:attemptId" element={<ProtectedRoute roles={['student']}><QuizAttempt /></ProtectedRoute>} />
 
         {/* Instructor and admin (built in Phases 12 and 13) */}
         <Route
