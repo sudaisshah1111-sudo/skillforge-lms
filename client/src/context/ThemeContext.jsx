@@ -3,15 +3,16 @@ import { createContext, useContext, useEffect, useState } from 'react';
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'dark');
+  
+  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'light');
 
-  // Apply the theme to the page and remember it
+ 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      localStorage.setItem('sf-theme', theme);
+      localStorage.setItem('sf-theme-v2', theme);
     } catch (e) {
-      /* storage not available */
+     
     }
   }, [theme]);
 

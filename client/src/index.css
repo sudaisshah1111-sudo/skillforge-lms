@@ -489,3 +489,145 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   .result-hero { flex-direction: column; text-align: center; }
   .grade-box { flex-direction: column; align-items: flex-start; }
 }
+
+:root {
+  --bg: #fcf7ea;
+  --surface: rgba(255, 255, 255, 0.58);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --surface-solid: #fffdf7;
+  --surface-2: rgba(120, 85, 40, 0.07);
+  --border: rgba(130, 95, 50, 0.16);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --text: #2b2118;
+  --muted: #6e6050;
+  --shadow: 0 8px 30px rgba(130, 90, 40, 0.12);
+  --shadow-lg: 0 22px 55px rgba(130, 90, 40, 0.2);
+  --nav-bg: rgba(255, 251, 240, 0.62);
+  --input-bg: rgba(255, 255, 255, 0.65);
+  --blur: blur(18px) saturate(170%);
+  --blob-a: rgba(255, 150, 70, 0.34);
+  --blob-b: rgba(255, 95, 150, 0.26);
+  --blob-c: rgba(255, 205, 110, 0.38);
+  --blob-d: rgba(160, 140, 255, 0.22);
+}
+[data-theme='dark'] {
+  --bg: #0a0e1f;
+  --surface: rgba(255, 255, 255, 0.07);
+  --surface-strong: rgba(24, 31, 66, 0.92);
+  --surface-solid: #141a38;
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.13);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --text: #eef0ff;
+  --muted: #a3acd6;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 22px 55px rgba(0, 0, 0, 0.55);
+  --nav-bg: rgba(10, 14, 31, 0.55);
+  --input-bg: rgba(255, 255, 255, 0.07);
+  --blur: blur(18px) saturate(160%);
+  --blob-a: rgba(255, 122, 24, 0.28);
+  --blob-b: rgba(255, 61, 129, 0.26);
+  --blob-c: rgba(60, 90, 255, 0.24);
+  --blob-d: rgba(150, 90, 255, 0.22);
+}
+
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(620px 460px at 8% 6%, var(--blob-a), transparent 70%),
+    radial-gradient(560px 440px at 92% 10%, var(--blob-b), transparent 70%),
+    radial-gradient(640px 500px at 14% 96%, var(--blob-c), transparent 70%),
+    radial-gradient(560px 460px at 90% 92%, var(--blob-d), transparent 70%);
+}
+
+
+.card, .course-card, .feature, .step, .verify-band, .stat-card, .learn-side, .module,
+.verify-card, .req, .opt, .q-dot, .role-option, .page-btn, .icon-btn, .user-btn,
+.btn-outline, .eyebrow, .file-card, .footer {
+  background: var(--surface);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border-color: var(--glass-edge);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-edge);
+}
+.icon-btn, .user-btn, .btn-outline, .page-btn, .q-dot, .opt, .eyebrow {
+  box-shadow: 0 4px 14px rgba(130, 90, 40, 0.08), inset 0 1px 0 var(--glass-edge);
+}
+[data-theme='dark'] .icon-btn, [data-theme='dark'] .user-btn, [data-theme='dark'] .btn-outline,
+[data-theme='dark'] .page-btn, [data-theme='dark'] .q-dot, [data-theme='dark'] .opt, [data-theme='dark'] .eyebrow {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 var(--glass-edge);
+}
+
+
+.navbar {
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 1px solid var(--glass-edge);
+  box-shadow: 0 6px 24px rgba(130, 90, 40, 0.08);
+}
+.footer { border-top: 1px solid var(--glass-edge); box-shadow: none; }
+
+
+.dropdown, .notif-panel, .toast {
+  background: var(--surface-strong);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+.dropdown, .notif-panel { border-color: var(--glass-edge); }
+
+
+.input, .select {
+  background: var(--input-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 2px rgba(130, 90, 40, 0.08);
+}
+select option { background: var(--surface-solid); color: var(--text); }
+.tab.active { background: var(--surface-strong); }
+
+
+.auth-art {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid var(--glass-edge);
+}
+[data-theme='dark'] .auth-art { background: rgba(255, 255, 255, 0.04); }
+.auth-card {
+  padding: 2rem;
+  border-radius: 24px;
+  background: var(--surface);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-edge);
+}
+
+
+.cert-preview, .cert-card {
+  background-image: linear-gradient(var(--surface-solid), var(--surface-solid)), var(--brand-grad);
+}
+.cert-card.revoked {
+  background-image: linear-gradient(var(--surface-solid), var(--surface-solid)), linear-gradient(135deg, var(--warn), var(--danger));
+}
+.score-ring > div { background: var(--surface-solid); }
+.thumb .badge { background-color: var(--surface-solid); }
+
+
+.btn-primary { box-shadow: 0 8px 22px rgba(255, 61, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --surface: rgba(255, 255, 255, 0.9); --nav-bg: rgba(255, 251, 240, 0.96); }
+  [data-theme='dark'] { --surface: rgba(24, 31, 66, 0.92); --nav-bg: rgba(10, 14, 31, 0.96); }
+}
+
+@media (max-width: 600px) {
+  .auth-card { padding: 1.4rem; }
+}
