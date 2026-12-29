@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import { GuestOnly, ProtectedRoute } from './components/RouteGuards.jsx';
 import Home from './pages/Home.jsx';
@@ -18,10 +18,22 @@ import QuizAttempt from './pages/QuizAttempt.jsx';
 import Assignments from './pages/Assignments.jsx';
 import CourseCertificate from './pages/CourseCertificate.jsx';
 import MyCertificates from './pages/MyCertificates.jsx';
+import InstructorLayout from './pages/instructor/InstructorLayout.jsx';
+import InstructorDashboard from './pages/instructor/InstructorDashboard.jsx';
+import InstructorCourses from './pages/instructor/InstructorCourses.jsx';
+import CourseCreate from './pages/instructor/CourseCreate.jsx';
+import CourseManage from './pages/instructor/CourseManage.jsx';
+import ContentBuilder from './pages/instructor/ContentBuilder.jsx';
+import CourseSettings from './pages/instructor/CourseSettings.jsx';
+import InstructorQuizzes from './pages/instructor/InstructorQuizzes.jsx';
+import QuizBuilder from './pages/instructor/QuizBuilder.jsx';
+import InstructorAssignments from './pages/instructor/InstructorAssignments.jsx';
+import Grading from './pages/instructor/Grading.jsx';
+import CourseStudents from './pages/instructor/CourseStudents.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
 import NotFound from './pages/NotFound.jsx';
 
-// The links inside server emails and notifications use these exact paths
+
 export default function App() {
   return (
     <Routes>
@@ -54,15 +66,26 @@ export default function App() {
         </Route>
         <Route path="learn/:courseId/attempts/:attemptId" element={<ProtectedRoute roles={['student']}><QuizAttempt /></ProtectedRoute>} />
 
-        {/* Instructor and admin (built in Phases 12 and 13) */}
-        <Route
-          path="instructor/dashboard"
-          element={
-            <ProtectedRoute roles={['instructor']}>
-              <ComingSoon title="Instructor dashboard" phase="Phase 12" text="Course builder, grading and statistics will appear here." />
-            </ProtectedRoute>
-          }
-        />
+        {/* Instructor pages */}
+        <Route path="instructor" element={<ProtectedRoute roles={['instructor']}><InstructorLayout /></ProtectedRoute>}>
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<InstructorDashboard />} />
+          <Route path="courses" element={<InstructorCourses />} />
+          <Route path="courses/new" element={<CourseCreate />} />
+          <Route path="courses/:courseId" element={<CourseManage />}>
+            <Route index element={<Navigate to="content" replace />} />
+            <Route path="content" element={<ContentBuilder />} />
+            <Route path="settings" element={<CourseSettings />} />
+            <Route path="quizzes" element={<InstructorQuizzes />} />
+            <Route path="assignments" element={<InstructorAssignments />} />
+            <Route path="students" element={<CourseStudents />} />
+          </Route>
+          <Route path="courses/:courseId/quizzes/new" element={<QuizBuilder />} />
+          <Route path="courses/:courseId/quizzes/:quizId" element={<QuizBuilder />} />
+          <Route path="courses/:courseId/assignments/:assignmentId" element={<Grading />} />
+        </Route>
+
+        {/* Admin (built in Phase 13) */}
         <Route
           path="admin"
           element={

@@ -7,6 +7,7 @@ import { ToastProvider } from './context/ToastContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import './index.css';
 import './glass.css';
+import './instructor.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

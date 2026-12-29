@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Award, ChevronDown, LayoutDashboard, LogOut, Menu, Moon, Sun, User, X } from 'lucide-react';
+import { Award, BookOpen, ChevronDown, LayoutDashboard, LogOut, Menu, Moon, Sun, User, X } from 'lucide-react';
 import Logo from './Logo.jsx';
 import Avatar from './Avatar.jsx';
 import NotificationBell from './NotificationBell.jsx';
@@ -45,12 +45,17 @@ export default function Navbar() {
       <NavLink to="/" end className={navClass}>
         Home
       </NavLink>
-      <NavLink to="/courses" className={navClass}>
+      <NavLink to="/courses" end className={navClass}>
         Courses
       </NavLink>
       {user && (
         <NavLink to={homePathFor(user.role)} className={navClass}>
           {SHORT_LABEL[user.role]}
+        </NavLink>
+      )}
+      {user?.role === 'instructor' && (
+        <NavLink to="/instructor/courses" className={navClass}>
+          My courses
         </NavLink>
       )}
       <NavLink to="/verify" className={navClass}>
@@ -89,6 +94,11 @@ export default function Navbar() {
                   <Link className="dropdown-item" to={homePathFor(user.role)}>
                     <LayoutDashboard size={16} /> {DASHBOARD_LABEL[user.role]}
                   </Link>
+                  {user.role === 'instructor' && (
+                    <Link className="dropdown-item" to="/instructor/courses">
+                      <BookOpen size={16} /> My courses
+                    </Link>
+                  )}
                   {user.role === 'student' && (
                     <Link className="dropdown-item" to="/certificates">
                       <Award size={16} /> My certificates
